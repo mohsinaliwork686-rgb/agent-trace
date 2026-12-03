@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-trace viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="brand">
+      <h1>agent-trace</h1>
+      <p class="source" id="source">Open a trace file to see what an agent did.</p>
+    </div>
+    <div class="top-actions">
+      <label class="button" id="open-label">
+        Open a trace file
+        <input type="file" id="file" accept=".jsonl,.json,application/json">
+      </label>
+      <button type="button" class="button ghost" id="theme" aria-label="Switch light or dark">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="empty" id="empty">
+      <p><strong>Drop a trace file here</strong>, or use “Open a trace file”.</p>
+      <p>It reads OTLP/JSON: what <code>agent-trace</code>'s JSON exporter writes, and what the
+        OpenTelemetry Collector's file exporter writes. The file is read in this browser and never sent anywhere.</p>
+    </section>
+
+    <section id="traces" class="traces" hidden>
+      <h2 class="section-title">Traces</h2>
+      <ol id="trace-list" class="trace-list"></ol>
+    </section>
+
+    <section id="trace" class="trace" hidden>
+      <div class="trace-head">
+        <h2 id="trace-name"></h2>
+        <p class="meta" id="trace-meta"></p>
+      </div>
+      <dl class="stats" id="stats"></dl>
+
+      <div class="filters" role="group" aria-label="Filter spans">
+        <span class="filter-label">Show</span>
+        <span id="category-filters" class="chips"></span>
+        <label class="chip"><input type="checkbox" id="errors-only"> errors only</label>
+        <input type="search" id="search" placeholder="Filter by name" aria-label="Filter spans by name">
+      </div>
+
+      <div class="waterfall" id="waterfall" role="table" aria-label="Spans on a timeline">
+        <div class="wf-head" role="row">
+          <span role="columnheader">Span</span>
+          <span role="columnheader" class="num">Took</span>
+          <span role="columnheader" class="num">Tokens · cost</span>
+          <span role="columnheader" class="axis" id="axis"></span>
+        </div>
+        <div id="rows" role="rowgroup"></div>
+      </div>
+    </section>
+
+    <aside id="details" class="details" hidden aria-live="polite">
+      <div class="details-head">
+        <h2 id="details-name"></h2>
+        <button type="button" class="button ghost" id="details-close" aria-label="Close details">Close</button>
+      </div>
+      <p class="meta" id="details-meta"></p>
+      <div id="details-body"></div>
+    </aside>
+  </main>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</div>
+<!-- agent-trace:data -->
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
