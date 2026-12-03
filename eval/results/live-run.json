@@ -1,0 +1,72 @@
+{
+  "run_at": "2026-12-03T13:40:11+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "estimate_usd": 0.241936,
+  "spent_usd_from_responses": 0.032436,
+  "stopped": null,
+  "trace": {
+    "traces": 3,
+    "model_calls": 6,
+    "input_tokens": 4244,
+    "output_tokens": 773,
+    "cost_usd": 0.032436,
+    "errors": 1,
+    "retries": 0,
+    "calls_checked_against_the_sdk": 6,
+    "calls_whose_tokens_match": 6,
+    "mismatches": []
+  },
+  "answers": [
+    {
+      "question": "Hi, it's Dana. Can I return the helmet from order QB-1042? I've worn it once.",
+      "answer": "Hi Dana, I'm sorry, but we can't take back the aero road helmet from order QB-1042 (delivered 24 November), because it's been worn. For safety reasons we can only accept helmets that are unworn and in their original packaging. Once a helmet has been worn, we can't sell it again.\n\nThe exception is a faulty helmet. If something's wrong with it, please tell me what the problem is."
+    },
+    {
+      "question": "Where is my order QB-7777?",
+      "answer": "I couldn't find an order numbered **QB-7777** in our system, so I can't tell you where it is yet.\n\nCould you check the number? It should be on your order confirmation email and starts with \"QB-\". When you have it, send it over and I'll look it up."
+    },
+    {
+      "question": "Are carbon frames covered by the warranty, and for how long?",
+      "answer": "Yes, carbon frames are covered by our warranty for **5 years**.\n\nThe policy doesn't say exactly what the carbon frame warranty covers. For comparison, accessories are covered against manufacturing defects for 2 years. If you have a specific problem in mind, such as crash damage, please contact us at the shop (14 Mill Lane, Ashworth) to confirm whether it's covered. I can also look up your order if you'd like to check when your 5 years started."
+    }
+  ],
+  "responses": [
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "input_tokens": 628,
+      "output_tokens": 104
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 978,
+      "output_tokens": 194
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "input_tokens": 606,
+      "output_tokens": 53
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 679,
+      "output_tokens": 116
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "input_tokens": 615,
+      "output_tokens": 55
+    },
+    {
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "input_tokens": 738,
+      "output_tokens": 251
+    }
+  ]
+}
