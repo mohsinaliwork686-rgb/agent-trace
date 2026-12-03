@@ -60,6 +60,11 @@ class Rule:
     group: int = 0
     #: An extra check the matched text must pass, such as a checksum.
     check: Callable[[str], bool] | None = None
+    #: Text the string must contain (lower-cased) for the pattern to be worth running at all: a
+    #: substring test is far cheaper than a regex, and most strings contain none of these.
+    needs: tuple[str, ...] = ()
+    #: The pattern can only match where there's a digit.
+    needs_digit: bool = False
 
 
 def _rule(
@@ -69,8 +74,10 @@ def _rule(
     group: int = 0,
     check: Callable[[str], bool] | None = None,
     flags: int = 0,
+    needs: tuple[str, ...] = (),
+    needs_digit: bool = False,
 ) -> Rule:
-    return Rule(kind, re.compile(pattern, flags), group, check)
+    return Rule(kind, re.compile(pattern, flags), group, check, needs, needs_digit)
 
 
 #: In order: blocks and URLs first, so their pieces aren't half-matched by the later rules.
@@ -79,32 +86,61 @@ RULES: tuple[Rule, ...] = (
         "private_key",
         r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----",
         flags=re.DOTALL,
+        needs=("private key",),
     ),
-    _rule("url_password", r"(?<=://)[^/\s:@]+:([^/\s@]+)@", group=1),
-    _rule("bearer", r"\bbearer\s+([A-Za-z0-9._~+/=-]{16,})", group=1, flags=re.IGNORECASE),
-    _rule("jwt", r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"),
-    _rule("anthropic_key", r"\bsk-ant-[A-Za-z0-9_-]{20,}"),
-    _rule("openai_key", r"\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}"),
-    _rule("aws_access_key", r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
-    _rule("github_token", r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})"),
-    _rule("slack_token", r"\bxox[abposr]-[A-Za-z0-9-]{10,}"),
+    _rule("url_password", r"(?<=://)[^/\s:@]+:([^/\s@]+)@", group=1, needs=("://",)),
+    _rule(
+        "bearer",
+        r"\bbearer\s+([A-Za-z0-9._~+/=-]{16,})",
+        group=1,
+        flags=re.IGNORECASE,
+        needs=("bearer",),
+    ),
+    _rule(
+        "jwt",
+        r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}",
+        needs=("eyj",),
+    ),
+    _rule("anthropic_key", r"\bsk-ant-[A-Za-z0-9_-]{20,}", needs=("sk-ant-",)),
+    _rule("openai_key", r"\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}", needs=("sk-",)),
+    _rule("aws_access_key", r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b", needs=("akia", "asia")),
+    _rule(
+        "github_token",
+        r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})",
+        needs=("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"),
+    ),
+    _rule("slack_token", r"\bxox[abposr]-[A-Za-z0-9-]{10,}", needs=("xox",)),
     _rule(
         "secret_assignment",
         r"\b(?:password|passwd|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?token"
         r"|auth[_-]?token|token)\b\s*[:=]\s*[\"']?([^\s\"',;]{4,})",
         group=1,
         flags=re.IGNORECASE,
+        needs=("pass", "pwd", "secret", "key", "token"),
     ),
-    _rule("email", r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b"),
+    _rule(
+        "email",
+        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b",
+        needs=("@",),
+    ),
     _rule(
         "iban",
         r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b",
         check=iban_ok,
+        needs_digit=True,
     ),
-    _rule("card", r"\b(?:\d[ -]?){12,18}\d\b", check=card_ok),
-    _rule("phone", r"(?<![\w+])\+\d{1,3}[ -]?\d{2,4}(?:[ -]?\d{2,4}){2,4}\b"),
-    _rule("phone", r"\b0\d{2,4}[ -]?\d{3,4}[ -]?\d{3,4}\b"),
+    _rule("card", r"\b(?:\d[ -]?){12,18}\d\b", check=card_ok, needs_digit=True),
+    _rule(
+        "phone",
+        r"(?<![\w+])\+\d{1,3}[ -]?\d{2,4}(?:[ -]?\d{2,4}){2,4}\b",
+        needs=("+",),
+    ),
+    _rule("phone", r"\b0\d{2,4}[ -]?\d{3,4}[ -]?\d{3,4}\b", needs_digit=True),
 )
+
+#: Nothing any rule finds is shorter than this ("a@b.io" is the shortest).
+_SHORTEST = 6
+_DIGIT = re.compile(r"\d")
 
 _SECRET_WORDS = frozenset(
     {"password", "passwd", "pwd", "secret", "token", "apikey", "authorization", "cookie"}
@@ -130,10 +166,20 @@ class Redactor:
 
     def text(self, value: str) -> tuple[str, int]:
         """The masked string and how many values were masked in it."""
+        if len(value) < _SHORTEST:
+            return value, 0
         count = 0
+        lowered = value.lower()
+        has_digit = _DIGIT.search(value) is not None
         for rule in self._rules:
+            if rule.needs_digit and not has_digit:
+                continue
+            if rule.needs and not any(hint in lowered for hint in rule.needs):
+                continue
             value, n = _apply(rule, value)
-            count += n
+            if n:
+                count += n
+                lowered = value.lower()
         return truncate(value, self._max_chars), count
 
     def value(self, value: Any) -> tuple[Any, int]:
@@ -180,6 +226,17 @@ def _apply(rule: Rule, text: str) -> tuple[str, int]:
         return whole[: start - offset] + MASK.format(kind=rule.kind) + whole[end - offset :]
 
     return rule.pattern.sub(replace, text), count
+
+
+_shared: dict[int | None, Redactor] = {}
+
+
+def redactor_for(max_chars: int | None) -> Redactor:
+    """One redactor per size limit, reused: building one is cheap, but not free."""
+    found = _shared.get(max_chars)
+    if found is None:
+        found = _shared[max_chars] = Redactor(max_chars=max_chars)
+    return found
 
 
 def truncate(text: str, max_chars: int | None) -> str:

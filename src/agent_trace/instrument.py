@@ -59,7 +59,7 @@ from agent_trace.extract import (
     read_response,
     system_instructions,
 )
-from agent_trace.redact import Redactor
+from agent_trace.redact import redactor_for
 
 log = logging.getLogger("agent_trace")
 
@@ -216,7 +216,7 @@ def record_error(span: Span, error: BaseException) -> None:
     message = str(error)
     stack = "".join(traceback.format_exception(type(error), error, error.__traceback__))
     if settings.redact:
-        redactor = Redactor(max_chars=settings.max_content_chars)
+        redactor = redactor_for(settings.max_content_chars)
         message, _ = redactor.text(message)
         stack, _ = redactor.text(stack)
     kind = error_type(error)
@@ -252,7 +252,7 @@ class _Content:
             return
         value = plain(value)
         if self.settings.redact:
-            value, count = Redactor(max_chars=self.settings.max_content_chars).value(value)
+            value, count = redactor_for(self.settings.max_content_chars).value(value)
             self.masked += count
         self.span.set_attribute(name, value)
 
