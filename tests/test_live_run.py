@@ -104,3 +104,37 @@ def test_agent_trace_and_the_sdk_agree_on_every_calls_tokens(tmp_path: Path) -> 
     assert measured["input_tokens"] == 1342 + 1561 + 1838 + 1330 + 1452
     assert spend.calls == 5
     assert float(spend.spent) == pytest.approx(measured["cost_usd"])
+
+
+def test_the_accounts_identifiers_are_scrubbed_before_the_trace_is_kept(tmp_path: Path) -> None:
+    path = tmp_path / "live.jsonl"
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(JsonLinesSpanExporter(path)))
+    replies = iter(json.loads(support_agent.RECORDED.read_text(encoding="utf-8")))
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        reply = next(replies)
+        headers = {
+            "request-id": "req_test_1",
+            "anthropic-organization-id": "org-test-identifier",
+            "anthropic-workspace-id": "wrkspc_test_identifier",
+        }
+        return httpx2.Response(reply["status"], json=reply["body"], headers=headers)
+
+    client = anthropic.Anthropic(
+        api_key="offline-no-key",
+        max_retries=0,
+        open_telemetry={"tracer_provider": provider},
+        http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)),
+    )
+    with instrument.use_tracer_provider(provider):
+        support_agent.run_agent(client, support_agent.QUESTIONS[1], backoff=0)
+    provider.shutdown()
+    before = path.read_text(encoding="utf-8")
+    assert "org-test-identifier" in before and "wrkspc_test_identifier" in before
+    assert live_run.scrub(path) > 0
+    after = path.read_text(encoding="utf-8")
+    for identifier in ("org-test-identifier", "wrkspc_test_identifier", "req_test_1"):
+        assert identifier not in after
+    measured = live_run.compare(path)  # scrubbing leaves everything the check reads intact
+    assert measured["calls_whose_tokens_match"] == measured["calls_checked_against_the_sdk"] > 0

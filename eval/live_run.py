@@ -153,6 +153,32 @@ class Spend:
         )
 
 
+#: The Anthropic SDK's own spans record these from the API's response headers. They identify the
+#: account the run used, so they're replaced before the trace is written anywhere public.
+ACCOUNT_ATTRIBUTES = ("anthropic.organization.id", "anthropic.workspace.id", "anthropic.request.id")
+REMOVED = "[removed before publishing]"
+
+
+def scrub(path: Path) -> int:
+    """Replace the account's identifiers in an OTLP/JSON lines file. Returns how many."""
+    replaced = 0
+    lines = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        data = json.loads(line)
+        for resource_spans in data.get("resourceSpans", []):
+            for scope_spans in resource_spans.get("scopeSpans", []):
+                for span in scope_spans.get("spans", []):
+                    for attribute in span.get("attributes", []):
+                        if attribute["key"] in ACCOUNT_ATTRIBUTES:
+                            attribute["value"] = {"stringValue": REMOVED}
+                            replaced += 1
+        lines.append(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return replaced
+
+
 def compare(path: Path) -> dict[str, Any]:
     """For each agent-trace model-call span, the SDK's own span inside it: do the tokens match?"""
     checked = matched = 0
@@ -241,6 +267,8 @@ def main() -> None:
     finally:
         tracing.shutdown()
 
+    removed = scrub(TRACE)
+    print(f"replaced {removed} account identifiers the SDK recorded on its own spans")
     measured = compare(TRACE)
     TRACE.with_suffix(".html").write_text(
         render(TRACE.read_text(encoding="utf-8"), title=TRACE.name), encoding="utf-8"
