@@ -14,3 +14,4 @@ node_modules/
 /traces/
 *.html.tmp
 eval/results/*-sample.json
+examples/traces/*.html

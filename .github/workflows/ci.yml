@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # The two projects the examples trace, at the commits the example traces were made with.
+  LLM_ROUTER: "llm-router @ git+https://github.com/mohsinaliwork686-rgb/llm-router@3da237c15af0fe6a6cf012992229b0e196e2ba11"
+  GROUNDED: "grounded @ git+https://github.com/mohsinaliwork686-rgb/grounded@2b1d3b5997cbec18bb6b202e54c038f9b6af14c9#subdirectory=api"
+  GROUNDED_SHA: 2b1d3b5997cbec18bb6b202e54c038f9b6af14c9
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -17,10 +23,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,otlp]"
+      - run: pip install -e ".[dev,otlp]" "$LLM_ROUTER" "$GROUNDED"
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
+      - run: mypy --strict examples/*.py eval/*.py
 
   test:
     runs-on: ubuntu-latest
@@ -51,3 +58,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vitest run
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      # Side by side, as on a developer's machine: the grounded example reads grounded's demo
+      # documents from ../grounded/demo/docs.
+      - uses: actions/checkout@v7
+        with:
+          path: agent-trace
+      - uses: actions/checkout@v7
+        with:
+          repository: mohsinaliwork686-rgb/grounded
+          ref: ${{ env.GROUNDED_SHA }}
+          path: grounded
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - working-directory: agent-trace
+        run: pip install -e ".[dev]" "$LLM_ROUTER" "$GROUNDED"
+      - working-directory: agent-trace
+        run: |
+          python examples/support_agent.py --capture-content --out /tmp/support-agent.jsonl
+          python examples/llm_router_trace.py --out /tmp/llm-router.jsonl
+          python examples/grounded_trace.py --out /tmp/grounded.jsonl
+          for f in /tmp/support-agent.jsonl /tmp/llm-router.jsonl /tmp/grounded.jsonl; do
+            agent-trace show "$f"
+            agent-trace html "$f" -o "${f%.jsonl}.html"
+          done
+      - working-directory: agent-trace
+        run: pytest tests/test_examples.py -rs

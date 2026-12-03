@@ -1,4 +1,338 @@
 {
+  "examples/traces/grounded.jsonl": [
+    {
+      "traceId": "a349d16ee8f63b7a7a0df77bf1e44ae2",
+      "name": "invoke_workflow grounded",
+      "totals": {
+        "durationMs": 122.651,
+        "llmCalls": 1,
+        "toolCalls": 0,
+        "inputTokens": 1846,
+        "outputTokens": 187,
+        "costUsd": 0.011124,
+        "unpricedCalls": 0,
+        "errors": 0,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_workflow grounded",
+          0,
+          false,
+          false
+        ],
+        [
+          "embeddings hashing-384",
+          1,
+          false,
+          false
+        ],
+        [
+          "retrieval",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "verify overlap",
+          1,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "traceId": "a8cd258a403d25dff01f5e3933ddfb3e",
+      "name": "invoke_workflow grounded",
+      "totals": {
+        "durationMs": 0.531,
+        "llmCalls": 0,
+        "toolCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": null,
+        "unpricedCalls": 0,
+        "errors": 0,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_workflow grounded",
+          0,
+          false,
+          false
+        ],
+        [
+          "embeddings hashing-384",
+          1,
+          false,
+          false
+        ],
+        [
+          "retrieval",
+          1,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "traceId": "d729c9e2c798266f27f91a6f30966d24",
+      "name": "invoke_workflow grounded",
+      "totals": {
+        "durationMs": 1.012,
+        "llmCalls": 0,
+        "toolCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": null,
+        "unpricedCalls": 0,
+        "errors": 0,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_workflow grounded",
+          0,
+          false,
+          false
+        ],
+        [
+          "embeddings hashing-384",
+          1,
+          false,
+          false
+        ],
+        [
+          "retrieval",
+          1,
+          false,
+          false
+        ],
+        [
+          "answer extractive",
+          1,
+          false,
+          false
+        ],
+        [
+          "verify overlap",
+          1,
+          false,
+          false
+        ]
+      ]
+    }
+  ],
+  "examples/traces/llm-router.jsonl": [
+    {
+      "traceId": "042d6cc79ee3f27d3176800e8d0f6586",
+      "name": "invoke_workflow llm-router resilient",
+      "totals": {
+        "durationMs": 385.988,
+        "llmCalls": 4,
+        "toolCalls": 0,
+        "inputTokens": 15,
+        "outputTokens": 12,
+        "costUsd": 2.55e-05,
+        "unpricedCalls": 0,
+        "errors": 3,
+        "retries": 1
+      },
+      "spans": [
+        [
+          "invoke_workflow llm-router resilient",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat sim-frontier",
+          1,
+          true,
+          false
+        ],
+        [
+          "chat sim-frontier",
+          1,
+          true,
+          true
+        ],
+        [
+          "chat sim-backup",
+          1,
+          true,
+          false
+        ],
+        [
+          "chat sim-budget",
+          1,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "traceId": "a3440355e73e8526ddc68e0e8723798d",
+      "name": "invoke_workflow llm-router best",
+      "totals": {
+        "durationMs": 302.429,
+        "llmCalls": 1,
+        "toolCalls": 0,
+        "inputTokens": 13,
+        "outputTokens": 12,
+        "costUsd": 2.45e-05,
+        "unpricedCalls": 0,
+        "errors": 0,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_workflow llm-router best",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat sim-budget",
+          1,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "traceId": "6514556903c1c0948a2b2a5f9a2647b5",
+      "name": "invoke_workflow llm-router best",
+      "totals": {
+        "durationMs": 2.175,
+        "llmCalls": 0,
+        "toolCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": null,
+        "unpricedCalls": 0,
+        "errors": 1,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_workflow llm-router best",
+          0,
+          false,
+          false
+        ]
+      ]
+    }
+  ],
+  "examples/traces/support-agent.jsonl": [
+    {
+      "traceId": "2e823933093f7c27a5e02f18a5e04937",
+      "name": "invoke_agent support agent",
+      "totals": {
+        "durationMs": 150.781,
+        "llmCalls": 4,
+        "toolCalls": 2,
+        "inputTokens": 4741,
+        "outputTokens": 348,
+        "costUsd": 0.025924,
+        "unpricedCalls": 0,
+        "errors": 1,
+        "retries": 1
+      },
+      "spans": [
+        [
+          "invoke_agent support agent",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          true
+        ],
+        [
+          "execute_tool get_order",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "execute_tool search_policies",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "traceId": "9d979a546a01b98ad8fbc2cc2a867fbf",
+      "name": "invoke_agent support agent",
+      "totals": {
+        "durationMs": 3.857,
+        "llmCalls": 2,
+        "toolCalls": 1,
+        "inputTokens": 2782,
+        "outputTokens": 149,
+        "costUsd": 0.014108,
+        "unpricedCalls": 0,
+        "errors": 1,
+        "retries": 0
+      },
+      "spans": [
+        [
+          "invoke_agent support agent",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "execute_tool get_order",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ]
+      ]
+    }
+  ],
   "tests/data/retry-and-sdk.jsonl": [
     {
       "traceId": "53919101e1a0d2e00fa6ae6183c907d8",
