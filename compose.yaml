@@ -1,0 +1,30 @@
+# Optional: a real tracing backend to send agent-trace's spans to. Nothing else needs it; the JSON
+# file and the viewer work without it.
+#
+#   docker compose up -d
+#   OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 python examples/support_agent.py
+#   open http://127.0.0.1:16686          # Jaeger: service "support-agent"
+#   agent-trace show traces/collector.jsonl   # what the Collector wrote, read by agent-trace
+#   docker compose down
+#
+# The Collector takes OTLP/HTTP on 127.0.0.1:4318 and passes the spans to Jaeger (UI on
+# 127.0.0.1:16686) and to traces/collector.jsonl. Both ports are bound to this machine only.
+
+name: agent-trace
+
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.165.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./compose/collector.yaml:/etc/otelcol/config.yaml:ro
+      - ./traces:/traces
+    ports:
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686"

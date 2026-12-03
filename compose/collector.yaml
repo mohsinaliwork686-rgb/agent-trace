@@ -1,0 +1,26 @@
+# An OpenTelemetry Collector between agent-trace and Jaeger: it takes OTLP over HTTP, sends the
+# spans to Jaeger, and also writes them to a file in the Collector's own JSON lines format, which
+# the agent-trace viewer opens as it is (`agent-trace show traces/collector.jsonl`).
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+
+exporters:
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+  file:
+    path: /traces/collector.jsonl
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp_grpc/jaeger, file]
