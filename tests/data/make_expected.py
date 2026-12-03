@@ -15,7 +15,12 @@ from agent_trace.traces import load
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = sorted(
-    [*ROOT.glob("tests/data/*.jsonl"), *ROOT.glob("examples/traces/*.jsonl")],
+    [
+        *ROOT.glob("tests/data/*.jsonl"),
+        # What Jaeger's query API returned for one of the support agent's traces.
+        ROOT / "tests" / "data" / "from-jaeger.json",
+        *ROOT.glob("examples/traces/*.jsonl"),
+    ],
     key=lambda p: p.relative_to(ROOT).as_posix(),
 )
 

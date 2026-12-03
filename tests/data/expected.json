@@ -333,6 +333,67 @@
       ]
     }
   ],
+  "tests/data/from-jaeger.json": [
+    {
+      "traceId": "91ff4126e1445cffca882e0812cfbdf8",
+      "name": "invoke_agent support agent",
+      "totals": {
+        "durationMs": 163.905,
+        "llmCalls": 4,
+        "toolCalls": 2,
+        "inputTokens": 4741,
+        "outputTokens": 348,
+        "costUsd": 0.025924,
+        "unpricedCalls": 0,
+        "errors": 1,
+        "retries": 1
+      },
+      "spans": [
+        [
+          "invoke_agent support agent",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          true
+        ],
+        [
+          "execute_tool get_order",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "execute_tool search_policies",
+          1,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ]
+      ]
+    }
+  ],
   "tests/data/retry-and-sdk.jsonl": [
     {
       "traceId": "53919101e1a0d2e00fa6ae6183c907d8",

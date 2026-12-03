@@ -230,13 +230,22 @@ def attribute_dict(values: Sequence[KeyValue]) -> dict[str, Any]:
     return {kv.key: python_value(kv.value) for kv in values}
 
 
+def _request(document: str) -> TracesData:
+    """One export request. Jaeger's query API (``/api/v3/traces``) returns the same OTLP/JSON
+    inside a ``result`` field, so that is unwrapped."""
+    data = json.loads(document)
+    if isinstance(data, dict) and "resourceSpans" not in data and "result" in data:
+        data = data["result"]
+    return TracesData.model_validate(data)
+
+
 def read_lines(text: str) -> Iterator[TracesData]:
     """Every export request in a file: one JSON document, or one per line (JSON lines)."""
     stripped = text.strip()
     if not stripped:
         return
     try:
-        whole = TracesData.model_validate_json(stripped)
+        whole = _request(stripped)
     except ValueError:
         if "\n" not in stripped:
             raise
@@ -245,4 +254,4 @@ def read_lines(text: str) -> Iterator[TracesData]:
         return
     for line in stripped.splitlines():
         if line.strip():
-            yield TracesData.model_validate_json(line)
+            yield _request(line)

@@ -45,18 +45,23 @@
     return out;
   }
 
+  // Jaeger's query API (/api/v3/traces) returns the same OTLP/JSON inside a "result" field.
+  function unwrap(data) {
+    return data && !data.resourceSpans && data.result ? data.result : data;
+  }
+
   function requests(text) {
     const trimmed = String(text || "").trim();
     if (!trimmed) return [];
     try {
-      return [JSON.parse(trimmed)];
+      return [unwrap(JSON.parse(trimmed))];
     } catch (whole) {
       if (!trimmed.includes("\n")) throw whole;
     }
     return trimmed
       .split("\n")
       .filter((line) => line.trim())
-      .map((line) => JSON.parse(line));
+      .map((line) => unwrap(JSON.parse(line)));
   }
 
   function category(operation) {
