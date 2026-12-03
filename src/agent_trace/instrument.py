@@ -844,6 +844,11 @@ class _Block:
         call.end(error)
 
     def __call__(self, fn: Callable[P, R]) -> Callable[P, R]:
+        if inspect.isgeneratorfunction(fn) or inspect.isasyncgenfunction(fn):
+            # A with-block around the call would end the span before the first item. Asking for
+            # the hooks now raises at decoration time for blocks that can't wrap a generator.
+            self._generator_hooks()
+            return _decorate(cast(Callable[P, R], fn), self._generator_hooks)
         if inspect.iscoroutinefunction(fn):
             async_fn = cast(Callable[..., Awaitable[Any]], fn)
 
@@ -865,6 +870,23 @@ class _Block:
         """A new block with the same settings, so one decorated function can run concurrently."""
         raise NotImplementedError
 
+    def _generator_hooks(self) -> _Hooks:
+        raise TypeError(
+            f"{type(self).__name__} can't decorate a generator; use it as a with-block inside it"
+        )
+
+
+class _StepHooks(_Hooks):
+    def __init__(self, name: str, attributes: Mapping[str, Any]) -> None:
+        self._name = name
+        self._attributes = dict(attributes)
+
+    def name(self) -> str:
+        return self._name
+
+    def attributes(self) -> dict[str, Any]:
+        return self._attributes
+
 
 class traced_step(_Block):  # noqa: N801 - used like a function, as contextlib's are
     """Any other step of a run, as a plain span: ``with traced_step("verify"): ...``."""
@@ -879,6 +901,9 @@ class traced_step(_Block):  # noqa: N801 - used like a function, as contextlib's
 
     def _fresh(self) -> _Block:
         return traced_step(self.name, **self.attributes)
+
+    def _generator_hooks(self) -> _Hooks:
+        return _StepHooks(self.name, self.attributes)
 
 
 class traced_run(_Block):  # noqa: N801

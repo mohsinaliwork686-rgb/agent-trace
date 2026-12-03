@@ -626,3 +626,29 @@ def test_a_trace_sampled_out_records_nothing_and_changes_nothing() -> None:
     assert spans.spans == []
     assert result.usage.output_tokens == 50
     assert order["order"] == "QB-1"
+
+
+def test_a_step_decorating_a_generator_lasts_until_the_generator_ends() -> None:
+    @traced_step("stream passages")
+    def passages() -> Iterator[int]:
+        yield 1
+        with traced_step("inside"):
+            pass
+        yield 2
+
+    with capture_spans() as spans:
+        assert list(passages()) == [1, 2]
+    outer = spans.one("stream passages")
+    inner = spans.one("inside")
+    assert inner.parent is not None and outer.context is not None
+    assert inner.parent.span_id == outer.context.span_id
+    assert outer.end_time is not None and inner.end_time is not None
+    assert outer.end_time >= inner.end_time
+
+
+def test_a_run_refuses_to_decorate_a_generator_and_says_how_to_use_it() -> None:
+    def answer() -> Iterator[int]:
+        yield 1
+
+    with pytest.raises(TypeError, match="with-block"):
+        traced_run("streaming agent")(answer)
