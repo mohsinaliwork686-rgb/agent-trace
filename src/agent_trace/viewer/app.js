@@ -220,6 +220,7 @@
       bar.style.width = Math.max((100 * span.durationMs) / total, 0.2) + "%";
       track.append(bar);
 
+      row.dataset.spanId = span.spanId;
       row.append(name, took, cost, track);
       row.addEventListener("click", () => select(span, row));
       row.addEventListener("pointermove", (event) => showTooltip(span, event.clientX, event.clientY));
@@ -288,6 +289,11 @@
 
   function select(span, row) {
     state.selected = span;
+    try {
+      history.replaceState(null, "", "#span=" + span.spanId);
+    } catch (ignored) {
+      // Some file:// contexts refuse; the link is a convenience.
+    }
     for (const other of document.querySelectorAll(".row")) other.setAttribute("aria-selected", "false");
     row.setAttribute("aria-selected", "true");
     $("details").hidden = false;
@@ -355,10 +361,27 @@
     root.dataset.theme = dark ? "light" : "dark";
   });
 
+  // #span=<id or the start of one> opens that span's trace with the span's details shown.
+  function openLinkedSpan() {
+    const match = /(?:^|[#&])span=([0-9a-f]+)/.exec(location.hash || "");
+    if (!match) return;
+    for (const trace of state.traces) {
+      const span = trace.spans.find((s) => s.spanId.startsWith(match[1]));
+      if (!span) continue;
+      choose(trace);
+      const row = [...document.querySelectorAll("#rows .row")].find(
+        (r) => r.dataset.spanId === span.spanId,
+      );
+      if (row) select(span, row);
+      return;
+    }
+  }
+
   // A page written by `agent-trace html` carries its trace file inline.
   const embedded = document.getElementById("trace-data");
   if (embedded) {
     const data = JSON.parse(embedded.textContent);
     load(data.text, data.name);
+    openLinkedSpan();
   }
 })();

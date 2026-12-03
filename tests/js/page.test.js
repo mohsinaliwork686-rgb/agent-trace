@@ -60,6 +60,12 @@ describe("the viewer page", () => {
     expect(rows[1].getAttribute("aria-selected")).toBe("true");
   });
 
+  it("puts the selected span in the link, so it can be opened again", () => {
+    const rows = [...document.querySelectorAll("#rows .row")];
+    rows[2].click();
+    expect(location.hash).toBe("#span=" + rows[2].dataset.spanId);
+  });
+
   it("filters to errors only, keeping the run as context", () => {
     const box = document.getElementById("errors-only");
     box.checked = true;
