@@ -420,6 +420,39 @@ against their pinned commits.
   measured numbers and a marked place for the live run.
 - **Friday:** the live run with a key (estimate first); screenshots; publish; link the three repos.
 
+*Thursday 3 December, as built:* everything on Thursday's list, and the screenshots. What changed
+on the way, and why:
+
+- **The viewer** also opens what Jaeger's query API returns (the same OTLP/JSON inside a `result`
+  field), and a `#span=` link opens one span's details; both readers are held to one set of answers
+  on the same files (`tests/data/expected.json`), Python against JavaScript.
+- **`traced_step` as a decorator on a generator** ended its span before the first item; it now
+  follows the generator to its end. `traced_run` refuses generators at decoration time and says to
+  use it as a `with` block inside.
+- **Redaction got a cheap check before each pattern** (an `@`, a `://`, a digit, a prefix like
+  `sk-`) and skips strings shorter than anything it finds, after a profile showed 15 regular
+  expressions over every string, keys included, were most of a traced call with content on. What it
+  finds didn't change; the tests guard that.
+- **The overhead benchmark** gives the batch processor a queue big enough for every span (it drops
+  spans silently when the default 2,048 fills), times the export with the call, and adds a
+  reference: a bare OpenTelemetry span with the same attributes, so the README can say how much of a
+  span's cost is agent-trace's own.
+- **The llm-router example** records the cap's decisions as events on the run (they happen before any
+  model call, so no model-call span shows them), and a refused request fails the run with
+  llm-router's own exception type.
+- **`docker compose up`** was checked end to end: the support agent over OTLP/HTTP to the Collector,
+  on to Jaeger (its v3 API returned the spans, costs included), and the Collector's file exporter
+  read back by `agent-trace show`; a committed trace line POSTed to the Collector as it is was
+  accepted. The Collector 0.165 calls the gRPC exporter `otlp_grpc` now; the config uses that.
+
+*Measured on Thursday 3 December* (Intel i7-4980HQ from 2014, macOS 12.7, OpenTelemetry SDK 1.45.3):
+a traced tool call, written to the JSON file, 136 µs on Python 3.12 and 121 µs on 3.14, against 123
+and 109 µs for a bare OpenTelemetry span; a traced Claude call with usage and cost, written, 325 and
+293 µs; with content on and redacted, 707 and 647 µs; sampled out, 8 and 9 µs; no tracing set up,
+4 µs. Redaction, with content on: all 27 shaped fake secrets kept out, none of the 9 unshaped
+caught, no look-alike masked; the control (redaction off) finds all 62 seeded values. The live run
+estimates about 12 calls and $0.24 on Claude Opus 5.5 and was not run: it needs a key.
+
 ## 9. Risks
 
 | Risk | What I'll do |

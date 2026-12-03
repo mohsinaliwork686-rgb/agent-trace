@@ -285,8 +285,8 @@ for the workshop tablet is tulip garden".
 >
 > The estimate it prints: about 12 calls and $0.24. The worst case, every call using all 4,096
 > output tokens over 6 turns a question, is $2.32, which it never reaches: it stops before any call
-> that could take the spend past `--max-cost` ($1.00). It runs the support agent, unchanged, with the
-> SDK's own spans left on, and checks call by call that the tokens agent-trace read from each
+> that could take the spend past `--max-cost` ($1.00). It runs the support agent, unchanged, with
+> the SDK's own spans left on, and checks call by call that the tokens agent-trace read from each
 > response equal the tokens on the SDK's own span. It writes `eval/results/live-run.json`,
 > `examples/traces/live-run.jsonl` and its page, for a screenshot of a real run, and refreshes the
 > viewer tests' expectations to include the new trace.
