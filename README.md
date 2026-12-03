@@ -11,8 +11,12 @@ file that a bundled static viewer opens, or to any OTLP backend (Jaeger, Grafana
 Langfuse). Prompts and outputs are **not** recorded unless you turn that on, and when you do, known
 kinds of secrets are masked first.
 
-**Result (measured 3 December 2026, no key needed):**
+**Results (measured 3 December 2026):**
 
+- **A real run:** the support agent against Claude Opus 5.5 (effort medium), 3 questions: **6 model
+  calls, $0.0324**, and the tokens agent-trace read from each response matched the Anthropic SDK's
+  own span on **6 of 6** calls. Each model call took 1.5 to 4.2 s, so the 0.3 ms a traced call
+  costs is about 0.02% of even the shortest. [Details](#a-real-run-against-claude).
 - **Overhead:** on a 2014 laptop CPU (Intel i7-4980HQ), a traced tool call costs **0.12 to 0.14
   ms** and a traced Claude call, with its tokens and cost read and the span written to the trace
   file, **0.29 to 0.32 ms** (Python 3.14 and 3.12): about 0.03% of a one-second model call. A bare
@@ -29,13 +33,13 @@ kinds of secrets are masked first.
   fallback chain and [grounded](https://github.com/mohsinaliwork686-rgb/grounded)'s question
   pipeline, from outside, with no change to either ([examples](#the-examples)).
 
-**A run against the real Claude API: not run yet** ([placeholder below](#a-real-run-not-run-yet)).
+![The agent-trace viewer on the real run's first question: 2 model calls to claude-opus-5-5 of 4.12
+and 3.63 seconds, each with the Anthropic SDK's own span nested inside and marked "nested", the
+two tools between them taking under a millisecond, 1,606 tokens in and 298 out, $0.0124, and the
+first call's attributes open](docs/images/viewer-live-run.png)
 
-![The agent-trace viewer showing the support agent's first run: 4 model calls, one a 529 that was
-retried, 2 tool calls, 4,741 tokens in and 348 out, $0.0259, as a waterfall with the 529's
-attributes and exception event open](docs/images/viewer-support-agent.png)
-
-*The bundled viewer on the support agent example's trace. It also works [at phone
+*The bundled viewer on the real run's trace. The offline example, with a 529 retried and a tool that
+fails, is [here](docs/images/viewer-support-agent.png); the viewer also works [at phone
 width](docs/images/viewer-phone.png) and [in dark mode](docs/images/viewer-dark.png).*
 
 Python, the OpenTelemetry SDK, Pydantic, the OTLP/HTTP exporter, and a plain HTML and JavaScript
@@ -272,24 +276,49 @@ The control finds every seeded value, so the search works and the other rows mea
 The 9 misses are 3 names, 2 street addresses, 2 postcodes, a date of birth and "the shared password
 for the workshop tablet is tulip garden".
 
-## A real run: not run yet
+## A real run against Claude
 
-> **Placeholder.** This needs an Anthropic API key and costs money. No number here until
-> `eval/live_run.py` has produced it.
->
-> ```sh
-> read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
-> python eval/live_run.py          # the estimate; nothing is sent
-> python eval/live_run.py --yes    # 3 questions to Claude Opus 5.5; stops before passing $1.00
-> ```
->
-> The estimate it prints: about 12 calls and $0.24. The worst case, every call using all 4,096
-> output tokens over 6 turns a question, is $2.32, which it never reaches: it stops before any call
-> that could take the spend past `--max-cost` ($1.00). It runs the support agent, unchanged, with
-> the SDK's own spans left on, and checks call by call that the tokens agent-trace read from each
-> response equal the tokens on the SDK's own span. It writes `eval/results/live-run.json`,
-> `examples/traces/live-run.jsonl` and its page, for a screenshot of a real run, and refreshes the
-> viewer tests' expectations to include the new trace.
+`eval/live_run.py` ran the support agent from `examples/support_agent.py`, unchanged, against the
+Claude API on 3 December 2026 at 18:40 PKT: Claude Opus 5.5 at effort medium with server-side
+fallbacks, three questions, the Anthropic SDK's own spans left on beside agent-trace's, and content
+capture off (the default), so the trace holds metadata only. The trace is
+`examples/traces/live-run.jsonl` and the numbers are in `eval/results/live-run.json`.
+
+| question | model calls | tools | took | tokens in / out | cost |
+|---|---:|---|---:|---:|---:|
+| Can I return the helmet from order QB-1042? I've worn it once. | 2 | `get_order`, `search_policies` | 7.74 s | 1,606 / 298 | $0.0124 |
+| Where is my order QB-7777? | 2 | `get_order` (no such order, on purpose) | 4.14 s | 1,285 / 169 | $0.0085 |
+| Are carbon frames covered by the warranty, and for how long? | 2 | `search_policies` | 6.05 s | 1,353 / 306 | $0.0115 |
+| **all three** | **6** | | | **4,244 / 773** | **$0.0324** |
+
+- **agent-trace and the SDK agree.** On every one of the 6 calls, the input and output tokens on
+  agent-trace's `chat` span equal those on the SDK's own `anthropic.messages.create` span inside it,
+  and the cost agent-trace put on the trace, $0.032436, equals the cost worked out from each
+  response's `usage`. The viewer and `agent-trace show` counted each call once, not twice.
+- **The answers were right** by the shop's made-up policies: the worn helmet can't be refunded, with
+  the safety reason and the exception for a faulty one; QB-7777 doesn't exist, so it asked for the
+  number again; carbon frames are covered for 5 years. The full answers are in the results file.
+- **The model is the whole timeline.** Each model call took 1.5 to 4.2 s and each tool under a
+  millisecond, so a traced call's 0.3 ms is lost in it. The one error is the order that doesn't
+  exist, on purpose, and there were no retries this time.
+- **6 calls, not the 12 estimated, and $0.03, not $0.24.** The estimate assumed four calls a
+  question, tools asked for one at a time, and about 600 output tokens a call. Claude asked for both
+  tools in one response when the first question needed two, and needed one for the others, so every
+  question took two calls: one to ask for tools, one to answer. The calls were smaller too: 606 to
+  978 input tokens (the estimate counts three characters a token and adds overhead, to err high) and
+  53 to 251 output tokens.
+- **The account's identifiers were removed.** The SDK's spans record the organization id, the
+  workspace id and each request's id from the API's response headers. `live_run.py` now replaces
+  them with `[removed before publishing]` before it keeps the trace (18 values here); nothing else
+  in the trace changed.
+
+To run it yourself (it costs money and prints an estimate first):
+
+```sh
+read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+python eval/live_run.py          # the estimate; nothing is sent
+python eval/live_run.py --yes    # 3 questions to Claude Opus 5.5; stops before passing $1.00
+```
 
 ## What broke
 
@@ -317,6 +346,14 @@ for the workshop tablet is tulip garden".
   strings too short to hold anything, brought it down without changing what it finds.
 - **A cap refusal has no span.** llm-router refuses an over-budget model before calling it, so there
   is no model-call span to show it; the example records those decisions as events on the run.
+- **The SDK's spans carried my account's identifiers.** The Anthropic SDK records the organization
+  id, the workspace id and each request id from the API's response headers on its own spans: fine
+  in a private backend, not in a public repository. agent-trace's redaction is for content and
+  doesn't touch another library's metadata, so the live run now replaces those three before it
+  keeps the trace, and a test checks it.
+- **The live run's estimate was seven times too high**, because it assumed tools asked for one at
+  a time and Claude asked for two at once ([above](#a-real-run-against-claude)). It was meant to
+  err high, and it did.
 - **The headless browser lied about phone width.** Chrome's headless window has a minimum width
   near 500px, so a "420px" screenshot was a cropped 500px layout. The phone check now uses a 390px
   frame, measured: no element wider than the screen.
@@ -342,7 +379,7 @@ to it like any other library's.
 ```sh
 pip install -e ".[dev,otlp]" && npm ci
 ruff check . && ruff format --check . && mypy && mypy --strict examples/*.py eval/*.py
-pytest                        # 152 tests, no network, no key, no collector
+pytest                        # 153 tests, no network, no key, no collector
                               # (2 need llm-router and grounded installed, else skip)
 npx vitest run                # the viewer's model and page, against the Python reader's answers
 python eval/overhead.py       # the overhead table
@@ -384,7 +421,8 @@ Built on 3 December 2026.
 - **No automatic instrumentation.** It traces what you decorate; it never patches a library.
 - **No tail sampling.** "Keep every trace with an error" needs a collector's tail sampling.
 - **The overhead numbers are one old laptop.** Rerun `eval/overhead.py` on yours.
-- **Nothing here has run against the real Claude API yet**; the placeholder above is that run.
+- **One real run.** Three questions and six calls to one model. The token check is against the
+  SDK's own spans, not against the invoice.
 
 ## Licence
 

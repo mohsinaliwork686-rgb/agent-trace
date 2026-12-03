@@ -453,6 +453,12 @@ and 109 µs for a bare OpenTelemetry span; a traced Claude call with usage and c
 caught, no look-alike masked; the control (redaction off) finds all 62 seeded values. The live run
 estimates about 12 calls and $0.24 on Claude Opus 5.5 and was not run: it needs a key.
 
+*Thursday evening, the live run* (18:40 PKT, with my key): 3 questions, 6 model calls, $0.0324.
+agent-trace's tokens matched the SDK's own span on 6 of 6 calls. It took half the calls estimated
+because Claude asked for both tools in one response when it needed two. The SDK's spans had
+recorded the account's organization, workspace and request ids, so `live_run.py` now replaces them
+before keeping the trace.
+
 ## 9. Risks
 
 | Risk | What I'll do |
