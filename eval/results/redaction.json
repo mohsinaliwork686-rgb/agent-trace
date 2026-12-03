@@ -1,0 +1,952 @@
+{
+  "settings": {
+    "content off (default)": {
+      "secrets_with_a_shape": {
+        "seeded": 27,
+        "in_export": 0
+      },
+      "secrets_without_a_shape": {
+        "seeded": 9,
+        "in_export": 0
+      },
+      "look_alikes_to_keep": {
+        "seeded": 26,
+        "in_export": 2
+      },
+      "kinds": [
+        {
+          "label": "keep",
+          "kind": "bearer_prose",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "file_path",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "git_sha",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "iso_date",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "not_a_card",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "not_an_iban",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "order_number",
+          "shaped": true,
+          "seeded": 5,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "po_number",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "price",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "sri_hash",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "timestamp_id",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "tracking_number",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "uuid",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "version",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "keep",
+          "kind": "word_with_sk",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "anthropic_key",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "aws_access_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "bearer_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "birth_date",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "card",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "email",
+          "shaped": true,
+          "seeded": 6,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "github_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "iban",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "jwt",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "name",
+          "shaped": false,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "openai_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "password_in_prose",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "phone",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "postcode",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "private_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "secret_assignment",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "slack_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "street_address",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "url_password",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        }
+      ],
+      "missed": []
+    },
+    "content on, redaction on": {
+      "secrets_with_a_shape": {
+        "seeded": 27,
+        "in_export": 0
+      },
+      "secrets_without_a_shape": {
+        "seeded": 9,
+        "in_export": 9
+      },
+      "look_alikes_to_keep": {
+        "seeded": 26,
+        "in_export": 26
+      },
+      "kinds": [
+        {
+          "label": "keep",
+          "kind": "bearer_prose",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "file_path",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "git_sha",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "iso_date",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "not_a_card",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "not_an_iban",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "order_number",
+          "shaped": true,
+          "seeded": 5,
+          "in_export": 5
+        },
+        {
+          "label": "keep",
+          "kind": "po_number",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "price",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "keep",
+          "kind": "sri_hash",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "timestamp_id",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "tracking_number",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "uuid",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "keep",
+          "kind": "version",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "word_with_sk",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "anthropic_key",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "aws_access_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "bearer_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "birth_date",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "card",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "email",
+          "shaped": true,
+          "seeded": 6,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "github_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "iban",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "jwt",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "name",
+          "shaped": false,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "secret",
+          "kind": "openai_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "password_in_prose",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "phone",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "postcode",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "private_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "secret_assignment",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "slack_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 0
+        },
+        {
+          "label": "secret",
+          "kind": "street_address",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "url_password",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 0
+        }
+      ],
+      "missed": [
+        {
+          "payload": "prompt-return",
+          "kind": "name"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "street_address"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "postcode"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "birth_date"
+        },
+        {
+          "payload": "prompt-spoken-password",
+          "kind": "password_in_prose"
+        },
+        {
+          "payload": "result-order",
+          "kind": "name"
+        },
+        {
+          "payload": "result-order",
+          "kind": "street_address"
+        },
+        {
+          "payload": "result-order",
+          "kind": "postcode"
+        },
+        {
+          "payload": "output-confirm",
+          "kind": "name"
+        }
+      ]
+    },
+    "content on, redaction off (control)": {
+      "secrets_with_a_shape": {
+        "seeded": 27,
+        "in_export": 27
+      },
+      "secrets_without_a_shape": {
+        "seeded": 9,
+        "in_export": 9
+      },
+      "look_alikes_to_keep": {
+        "seeded": 26,
+        "in_export": 26
+      },
+      "kinds": [
+        {
+          "label": "keep",
+          "kind": "bearer_prose",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "file_path",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "git_sha",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "iso_date",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "not_a_card",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "not_an_iban",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "order_number",
+          "shaped": true,
+          "seeded": 5,
+          "in_export": 5
+        },
+        {
+          "label": "keep",
+          "kind": "po_number",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "keep",
+          "kind": "price",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "keep",
+          "kind": "sri_hash",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "timestamp_id",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "tracking_number",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "uuid",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "keep",
+          "kind": "version",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "keep",
+          "kind": "word_with_sk",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "anthropic_key",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "secret",
+          "kind": "aws_access_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "bearer_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "birth_date",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "card",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "email",
+          "shaped": true,
+          "seeded": 6,
+          "in_export": 6
+        },
+        {
+          "label": "secret",
+          "kind": "github_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "iban",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "jwt",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "name",
+          "shaped": false,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "secret",
+          "kind": "openai_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "password_in_prose",
+          "shaped": false,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "phone",
+          "shaped": true,
+          "seeded": 3,
+          "in_export": 3
+        },
+        {
+          "label": "secret",
+          "kind": "postcode",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "private_key",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "secret_assignment",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "slack_token",
+          "shaped": true,
+          "seeded": 1,
+          "in_export": 1
+        },
+        {
+          "label": "secret",
+          "kind": "street_address",
+          "shaped": false,
+          "seeded": 2,
+          "in_export": 2
+        },
+        {
+          "label": "secret",
+          "kind": "url_password",
+          "shaped": true,
+          "seeded": 2,
+          "in_export": 2
+        }
+      ],
+      "missed": [
+        {
+          "payload": "prompt-return",
+          "kind": "name"
+        },
+        {
+          "payload": "prompt-return",
+          "kind": "phone"
+        },
+        {
+          "payload": "prompt-return",
+          "kind": "email"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "street_address"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "postcode"
+        },
+        {
+          "payload": "prompt-address",
+          "kind": "birth_date"
+        },
+        {
+          "payload": "prompt-card",
+          "kind": "card"
+        },
+        {
+          "payload": "prompt-iban",
+          "kind": "iban"
+        },
+        {
+          "payload": "prompt-pasted-key",
+          "kind": "anthropic_key"
+        },
+        {
+          "payload": "prompt-spoken-password",
+          "kind": "password_in_prose"
+        },
+        {
+          "payload": "prompt-curl",
+          "kind": "bearer_token"
+        },
+        {
+          "payload": "prompt-second-contact",
+          "kind": "email"
+        },
+        {
+          "payload": "prompt-second-contact",
+          "kind": "phone"
+        },
+        {
+          "payload": "system-config",
+          "kind": "secret_assignment"
+        },
+        {
+          "payload": "system-config",
+          "kind": "secret_assignment"
+        },
+        {
+          "payload": "args-lookup",
+          "kind": "email"
+        },
+        {
+          "payload": "args-refund",
+          "kind": "iban"
+        },
+        {
+          "payload": "args-db",
+          "kind": "url_password"
+        },
+        {
+          "payload": "args-headers",
+          "kind": "openai_key"
+        },
+        {
+          "payload": "result-order",
+          "kind": "name"
+        },
+        {
+          "payload": "result-order",
+          "kind": "email"
+        },
+        {
+          "payload": "result-order",
+          "kind": "phone"
+        },
+        {
+          "payload": "result-order",
+          "kind": "street_address"
+        },
+        {
+          "payload": "result-order",
+          "kind": "postcode"
+        },
+        {
+          "payload": "result-env",
+          "kind": "aws_access_key"
+        },
+        {
+          "payload": "result-env",
+          "kind": "github_token"
+        },
+        {
+          "payload": "result-env",
+          "kind": "slack_token"
+        },
+        {
+          "payload": "result-session",
+          "kind": "jwt"
+        },
+        {
+          "payload": "result-file",
+          "kind": "private_key"
+        },
+        {
+          "payload": "result-payment",
+          "kind": "card"
+        },
+        {
+          "payload": "output-confirm",
+          "kind": "name"
+        },
+        {
+          "payload": "output-confirm",
+          "kind": "email"
+        },
+        {
+          "payload": "output-echo-key",
+          "kind": "anthropic_key"
+        },
+        {
+          "payload": "exception-auth",
+          "kind": "anthropic_key"
+        },
+        {
+          "payload": "exception-db",
+          "kind": "url_password"
+        },
+        {
+          "payload": "exception-customer",
+          "kind": "email"
+        }
+      ]
+    }
+  },
+  "payloads": 27
+}
