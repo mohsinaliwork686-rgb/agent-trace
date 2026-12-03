@@ -1,0 +1,71 @@
+{
+  "machine": {
+    "measured_at": "2026-12-03T12:59:03+00:00",
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "os": "macOS-12.7.6-x86_64-i386-64bit-Mach-O",
+    "cpu": "Intel(R) Core(TM) i7-4980HQ CPU @ 2.80GHz",
+    "agent_trace": "0.1.0",
+    "opentelemetry_sdk": "1.45.3"
+  },
+  "calls": 20000,
+  "rounds": 7,
+  "results": [
+    {
+      "name": "tool, no tracer provider",
+      "what": "@traced_tool when the application has set up no tracing: the API's no-op spans",
+      "plain_ns": 69.6,
+      "traced_ns": 4320.6,
+      "inline_overhead_ns": 4251.0,
+      "with_export_overhead_ns": null
+    },
+    {
+      "name": "tool, sampled out",
+      "what": "@traced_tool under a provider that samples the trace out (non-recording spans)",
+      "plain_ns": 69.6,
+      "traced_ns": 8680.3,
+      "inline_overhead_ns": 8610.7,
+      "with_export_overhead_ns": null
+    },
+    {
+      "name": "tool, batch to JSON file",
+      "what": "@traced_tool recorded, batch processor, OTLP/JSON lines file (what configure() sets up)",
+      "plain_ns": 73.1,
+      "traced_ns": 75854.8,
+      "inline_overhead_ns": 75781.7,
+      "with_export_overhead_ns": 120888.7
+    },
+    {
+      "name": "reference: a bare OpenTelemetry span",
+      "what": "no agent-trace: start_as_current_span with the same attributes, batch to JSON file",
+      "plain_ns": 72.4,
+      "traced_ns": 58086.9,
+      "inline_overhead_ns": 58014.5,
+      "with_export_overhead_ns": 108752.0
+    },
+    {
+      "name": "tool, in-memory",
+      "what": "@traced_tool recorded, simple processor, in-memory exporter (the test setup)",
+      "plain_ns": 69.9,
+      "traced_ns": 48354.5,
+      "inline_overhead_ns": 48284.7,
+      "with_export_overhead_ns": 48284.8
+    },
+    {
+      "name": "model call, batch to JSON file",
+      "what": "@traced_llm reading a Claude Message: usage, cost, model; content off (the default)",
+      "plain_ns": 93.8,
+      "traced_ns": 256136.0,
+      "inline_overhead_ns": 256042.2,
+      "with_export_overhead_ns": 293073.3
+    },
+    {
+      "name": "model call, content on, redacted",
+      "what": "@traced_llm with content capture on: the prompt and answer recorded and redacted",
+      "plain_ns": 90.0,
+      "traced_ns": 641082.5,
+      "inline_overhead_ns": 640992.6,
+      "with_export_overhead_ns": 647110.1
+    }
+  ]
+}

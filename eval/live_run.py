@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -263,6 +264,8 @@ def main() -> None:
         f"{measured['calls_checked_against_the_sdk']} calls"
     )
     print(f"wrote {out}, {TRACE} and {TRACE.with_suffix('.html')}")
+    # The viewer's tests read every trace in examples/traces/; give them the new one's answers.
+    subprocess.run([sys.executable, str(ROOT / "tests" / "data" / "make_expected.py")], check=True)
 
 
 if __name__ == "__main__":
