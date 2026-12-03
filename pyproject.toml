@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-trace"
+version = "0.1.0"
+description = "See what an agent actually did: every tool call, retry and token on one timeline, as OpenTelemetry GenAI spans."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Mohsin Ali" }]
+keywords = ["opentelemetry", "tracing", "llm", "agents", "observability"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Monitoring",
+]
+dependencies = [
+  "opentelemetry-api>=1.45",
+  "opentelemetry-sdk>=1.45",
+  "pydantic>=2.14",
+]
+
+[project.optional-dependencies]
+# Sending spans to a collector or backend over OTLP/HTTP. The JSON file exporter needs nothing.
+otlp = ["opentelemetry-exporter-otlp-proto-http>=1.45"]
+dev = [
+  "pytest>=9",
+  "ruff>=0.17",
+  "mypy>=2.4",
+  # Tests read real Claude response types, through the SDK over a mock transport.
+  "anthropic>=2.16",
+]
+
+[project.scripts]
+agent-trace = "agent_trace.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mohsinaliwork686-rgb/agent-trace"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_trace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+# Python files only: the snippets in the docs are written to be read, not run.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent_trace"]
+
+[tool.mypy]
+strict = true
+packages = ["agent_trace"]
+mypy_path = "src"

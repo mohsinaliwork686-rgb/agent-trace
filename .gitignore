@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.local
+*.egg-info/
+build/
+dist/
+node_modules/
+# Traces written while trying things out. The committed example traces live in examples/traces/.
+/traces/
+*.html.tmp
+eval/results/*-sample.json
