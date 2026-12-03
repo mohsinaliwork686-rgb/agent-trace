@@ -193,10 +193,16 @@ def run_agent(
     model: str = MODEL,
     effort: str = EFFORT,
     backoff: float = 1.0,
+    before_call: Callable[[], None] | None = None,
+    on_response: Callable[[Any], None] | None = None,
 ) -> str:
+    """Answer one question. ``before_call`` runs before each model request (eval/live_run.py
+    stops there when the spend cap is near); ``on_response`` sees each response."""
     with traced_run("support agent", description="Answers Quillbrook Cycles' customers"):
         messages: list[BetaMessageParam] = [{"role": "user", "content": question}]
         for _ in range(MAX_TURNS):
+            if before_call is not None:
+                before_call()
             response = ask_with_retries(
                 client,
                 backoff,
@@ -207,6 +213,8 @@ def run_agent(
                 tools=TOOL_DEFINITIONS,
                 output_config={"effort": effort},
             )
+            if on_response is not None:
+                on_response(response)
             if response.stop_reason == "refusal":
                 return "Sorry, I can't help with that one. A person from the shop will reply."
             # The whole content goes back, thinking blocks included, unchanged.
