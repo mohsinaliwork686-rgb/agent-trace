@@ -1,0 +1,168 @@
+[
+  {
+    "status": 529,
+    "body": {
+      "type": "error",
+      "error": {
+        "type": "overloaded_error",
+        "message": "Overloaded"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "msg_recorded_01",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "recorded-signature-1"
+        },
+        {
+          "type": "text",
+          "text": "Let me look up that order first."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_recorded_01",
+          "name": "get_order",
+          "input": {
+            "order_id": "QB-1042"
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 118,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "msg_recorded_02",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "recorded-signature-2"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_recorded_02",
+          "name": "search_policies",
+          "input": {
+            "query": "returning a helmet that has been worn"
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1561,
+        "output_tokens": 74,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "msg_recorded_03",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "recorded-signature-3"
+        },
+        {
+          "type": "text",
+          "text": "Sorry, Dana: helmets can only be returned unworn and in their original packaging, because a worn helmet can't be resold safely. Your helmet from order QB-1042 was delivered on 24 November, so it is inside the 30-day window, but as it has been worn it can't be refunded. If it is faulty, accessories are covered against manufacturing defects for 2 years: reply with a photo and we'll arrange a check."
+        }
+      ],
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1838,
+        "output_tokens": 156,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "msg_recorded_04",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "recorded-signature-4"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_recorded_03",
+          "name": "get_order",
+          "input": {
+            "order_id": "QB-7777"
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1330,
+        "output_tokens": 61,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "msg_recorded_05",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "recorded-signature-5"
+        },
+        {
+          "type": "text",
+          "text": "I couldn't find an order numbered QB-7777. Could you check the number on your confirmation email? It starts with QB- and four digits."
+        }
+      ],
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1452,
+        "output_tokens": 88,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  }
+]

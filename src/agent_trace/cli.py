@@ -17,6 +17,10 @@ from agent_trace.traces import SpanNode, Trace, load
 def money(value: float | None) -> str:
     if value is None:
         return "no price"
+    if value == 0:
+        return "$0"
+    if value < 0.0001:
+        return "<$0.0001"
     return f"${value:.4f}" if value < 1 else f"${value:,.2f}"
 
 
