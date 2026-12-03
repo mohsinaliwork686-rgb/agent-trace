@@ -311,7 +311,8 @@
       box.append(el("h3", null, event.name + " at " + T.formatDuration(event.timeMs)), keyValues(event.attributes));
       body.append(box);
     }
-    if (window.matchMedia("(max-width: 1099px)").matches) $("details").scrollIntoView({ block: "nearest" });
+    const narrow = window.matchMedia && window.matchMedia("(max-width: 1099px)").matches;
+    if (narrow && $("details").scrollIntoView) $("details").scrollIntoView({ block: "nearest" });
   }
 
   // ------------------------------------------------------------------ wiring
@@ -350,7 +351,7 @@
     const root = document.documentElement;
     const dark = root.dataset.theme
       ? root.dataset.theme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      : !!window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
   });
 

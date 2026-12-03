@@ -180,3 +180,17 @@ def test_a_span_name_cant_break_out_of_the_page() -> None:
     assert data is not None
     [trace] = parse(json.loads(data.group(1))["text"])
     assert trace.name == f"invoke_agent {hostile}"
+
+
+def test_the_shared_expectations_are_what_the_python_reader_gives() -> None:
+    """tests/data/expected.json is what the viewer's JavaScript model is tested against; this keeps
+    it equal to the Python reader's answer, so the two readers agree."""
+    import importlib.util
+
+    root = Path(__file__).parent
+    spec = importlib.util.spec_from_file_location("make_expected", root / "data/make_expected.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    committed = json.loads((root / "data/expected.json").read_text(encoding="utf-8"))
+    assert module.expected() == committed

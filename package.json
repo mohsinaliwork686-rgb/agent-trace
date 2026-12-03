@@ -1,0 +1,16 @@
+{
+  "name": "agent-trace-viewer",
+  "private": true,
+  "description": "Tests for agent-trace's static viewer. The viewer itself needs no build and no packages.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "29.0.2",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

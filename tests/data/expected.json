@@ -1,0 +1,51 @@
+{
+  "tests/data/retry-and-sdk.jsonl": [
+    {
+      "traceId": "53919101e1a0d2e00fa6ae6183c907d8",
+      "name": "invoke_agent support agent",
+      "totals": {
+        "durationMs": 21.623,
+        "llmCalls": 2,
+        "toolCalls": 1,
+        "inputTokens": 1000,
+        "outputTokens": 100,
+        "costUsd": 0.006,
+        "unpricedCalls": 0,
+        "errors": 2,
+        "retries": 1
+      },
+      "spans": [
+        [
+          "invoke_agent support agent",
+          0,
+          false,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          false
+        ],
+        [
+          "chat claude-opus-5-5",
+          1,
+          true,
+          true
+        ],
+        [
+          "anthropic.messages.create",
+          2,
+          false,
+          false
+        ],
+        [
+          "execute_tool lookup",
+          1,
+          false,
+          false
+        ]
+      ]
+    }
+  ]
+}
